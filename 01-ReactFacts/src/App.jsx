@@ -1,13 +1,13 @@
-// import { useState } from 'react'
+// import Page from "./components/Page.jsx"
+import Main from "./components/Main.jsx"
+import Navbar from "./components/Navbar.jsx"
 
 function App() {
-  // const [count, setCount] = useState(0)
-
   return (
-    <>
-      
-    </>
+    <div className="container">
+      <Navbar />
+      <Main />
+    </div>
   )
 }
-
 export default App
