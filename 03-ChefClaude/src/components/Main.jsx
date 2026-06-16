@@ -1,18 +1,23 @@
 import { useState } from 'react';
+import Ingredients from './Ingredients';
+import Recipe from './Recipe';
+
+import { getRecipeFromMistral } from "../ai_api.js"
 
 const Main = () => {
   const [ingredients, setIngredients] = useState([]);
+  const [recipe, setRecipe] = useState('')
 
   function addIngredient(formData) {
     const newIngredient = formData.get("ingredient");
     setIngredients(prevIngredients => [...prevIngredients, newIngredient]);
   }
 
-  const ingredientList = ingredients.map(ingredient => {
-    return (
-      <li key={ingredient}>{ingredient}</li>
-    )
-  })
+  async function getRecipe() {
+    // setRecipeShown(prevShown => !prevShown)
+    const generatedRecipe = await getRecipeFromMistral(ingredients)
+    setRecipe(generatedRecipe)
+  }
 
   return (
     <main>
@@ -25,9 +30,8 @@ const Main = () => {
         />
         <button>Add Ingredient</button>
       </form>
-      <ul>
-        {ingredientList}
-      </ul>
+      <Ingredients ingredients={ingredients} toggleRecipeShown={getRecipe}/>
+      {recipe && <Recipe recipe={recipe}/>}
     </main>
   )
 }

@@ -4,7 +4,7 @@ const Header = () => {
   return (
     <header>
       <img src={chefClaudeLogo} alt="chef claude icon" />
-      <h1>Chef Claude</h1>
+      <h1>Chef Qwen</h1>
     </header>
   )
 }
