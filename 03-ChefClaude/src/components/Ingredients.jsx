@@ -1,4 +1,4 @@
-const Ingredients = ({ingredients, toggleRecipeShown}) => {
+const Ingredients = ({ingredients, toggleRecipeShown, ref}) => {
     const ingredientList = ingredients.map(ingredient => {
     return (
       <li key={ingredient}>{ingredient}</li>
@@ -12,7 +12,7 @@ const Ingredients = ({ingredients, toggleRecipeShown}) => {
           {ingredientList}
         </ul>
         {ingredientList.length > 3 && (<div className="get-recipe-container">
-          <div>
+          <div ref={ref}>
             <h3>Ready for a recipe?</h3>
             <p>Generate a recipe from your list of ingredients.</p>
           </div>
